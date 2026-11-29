@@ -47,7 +47,7 @@
   "language": "en",
   "log_path": "/tmp/helixscreen.log",
   "motion": {
-    "jog_mode": 1
+    "jog_mode": 0
   },
   "printers": {
     "default": {
@@ -134,6 +134,16 @@
           "fans": [
             "heater_fan T0_hotend_fan",
             "fan_generic T0_part_fan",
+            "heater_fan T1_hotend_fan",
+            "fan_generic T1_part_fan",
+            "heater_fan T2_hotend_fan",
+            "fan_generic T2_part_fan",
+            "heater_fan T3_hotend_fan",
+            "fan_generic T3_part_fan",
+            "heater_fan T4_hotend_fan",
+            "fan_generic T4_part_fan",
+            "heater_fan T5_hotend_fan",
+            "fan_generic T5_part_fan",
             "controller_fan controller_fan",
             "temperature_fan raspberry_pi_fan"
           ],
@@ -147,14 +157,29 @@
           ],
           "heaters": [
             "heater_bed",
-            "extruder"
+            "extruder",
+            "extruder1",
+            "extruder2",
+            "extruder3",
+            "extruder4",
+            "extruder5"
           ],
           "leds": [
             "neopixel T0",
+            "neopixel T1",
+            "neopixel T2",
+            "neopixel T3",
+            "neopixel T4",
+            "neopixel T5",
             "output_pin caselight"
           ],
           "sensors": [
             "temperature_sensor EBB0_temp",
+            "temperature_sensor EBB1_temp",
+            "temperature_sensor EBB2_temp",
+            "temperature_sensor EBB3_temp",
+            "temperature_sensor EBB4_temp",
+            "temperature_sensor EBB5_temp",
             "temperature_sensor Birds_Nest_Temp",
             "tmc5160 stepper_x",
             "tmc5160 stepper_y",
@@ -163,7 +188,7 @@
             "temperature_sensor raspberry_pi_temp",
             "temperature_sensor Octopus_Pro_MCU_temp"
           ],
-          "timestamp": "2026-11-28T16:53:03Z"
+          "timestamp": "2026-11-29T03:02:14Z"
         },
         "optional": []
       },
@@ -269,6 +294,45 @@
                 {
                   "col": 8,
                   "colspan": 4,
+                  "config": {
+                    "sensors": [
+                      {
+                        "color": 16729156,
+                        "enabled": true,
+                        "name": "extruder"
+                      },
+                      {
+                        "color": 8962256,
+                        "enabled": true,
+                        "name": "heater_bed"
+                      },
+                      {
+                        "color": 10731148,
+                        "enabled": true,
+                        "name": "extruder1"
+                      },
+                      {
+                        "color": 15453067,
+                        "enabled": true,
+                        "name": "extruder2"
+                      },
+                      {
+                        "color": 11833005,
+                        "enabled": true,
+                        "name": "extruder5"
+                      },
+                      {
+                        "color": 13666160,
+                        "enabled": true,
+                        "name": "extruder4"
+                      },
+                      {
+                        "color": 6193580,
+                        "enabled": true,
+                        "name": "extruder3"
+                      }
+                    ]
+                  },
                   "enabled": true,
                   "id": "temp_graph",
                   "row": 4,
