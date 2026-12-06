@@ -1,21 +1,28 @@
 {
   "active_printer_id": "default",
-  "config_version": 35,
+  "brightness": 100,
+  "config_version": 36,
   "dark_mode": true,
   "display": {
     "bed_mesh_render_mode": 0,
     "dim_brightness": 30,
     "dim_sec": 600,
     "drm_device": "",
+    "gcode_3d_rate": {
+      "board": "unknown/4c/100bm/800x480/32bpp",
+      "rate": 17141.673828125,
+      "version": "1.1.2 (c778a89)"
+    },
     "gcode_render_mode": 0,
     "glass_probe": {
       "board": "egl/4c/100bm/800x480/32bpp",
-      "frame_ms": 10.693095,
+      "frame_ms": 6.969669,
       "passed": false,
-      "version": "1.1.1 (334379d)"
+      "version": "1.1.2 (c778a89)"
     },
     "gpu_3d_blocked": false,
     "gpu_blur_blocked": false,
+    "screensaver_type": "hyperspace",
     "sleep_sec": 3600
   },
   "gcode_viewer": {
@@ -24,33 +31,78 @@
   "input": {
     "calibration": {
       "a": 1.0,
-      "b": 0.0,
-      "c": 0.0,
-      "d": 0.0,
+      "b": 0.021660091355443,
+      "c": -0.2771507203578949,
+      "d": -0.023007387295365334,
       "e": 1.0,
-      "f": 0.0,
-      "valid": false
+      "f": -0.25916847586631775,
+      "rotation": 0,
+      "valid": true
     },
     "long_press_time": 500,
     "scroll_limit": 10,
     "scroll_throw": 25,
     "touch_device": "",
     "touch_range": {
-      "max_x": 0,
-      "max_y": 0,
-      "min_x": 0,
-      "min_y": 0,
+      "max_x": 808,
+      "max_y": 471,
+      "min_x": 11,
+      "min_y": -13,
+      "rotation": 0,
       "swap_axes": false,
-      "valid": false
+      "valid": true
     }
   },
   "language": "en",
   "log_path": "/tmp/helixscreen.log",
   "motion": {
-    "jog_mode": 0
+    "jog_mode": 0,
+    "jog_step": 10.0
+  },
+  "print_start_history": {
+    "entries": [
+      {
+        "heating": 69,
+        "phases": {
+          "BED_MESH": 53,
+          "CLEANING": 6,
+          "PURGING": 1,
+          "QGL": 97,
+          "SOAKING": 59
+        },
+        "temp_bucket": 2,
+        "timestamp": 1795997873,
+        "total": 337,
+        "window": 1
+      },
+      {
+        "heating": 29,
+        "phases": {
+          "BED_MESH": 53,
+          "CLEANING": 6,
+          "PURGING": 1,
+          "QGL": 128,
+          "SOAKING": 59
+        },
+        "temp_bucket": 2,
+        "timestamp": 1796493448,
+        "total": 338,
+        "window": 1
+      }
+    ]
   },
   "printers": {
     "default": {
+      "ams": {
+        "number_lanes_from_zero": true
+      },
+      "appearance": {
+        "toolhead_style": 3
+      },
+      "bed_occupancy": {
+        "last_occupied": "{\"filename\":\"sc_chip_0.6nozzle_0.2layer_Panchroma PLA Translucent - Stealthchanger_Stealth Changer - 0.20mm Standard PLA_29m34s.gcode\",\"job_id\":\"000003\",\"object_height\":3.04,\"start_time\":1796493110.035317}",
+        "outlines": "{\"filename\":\"sc_chip_0.6nozzle_0.2layer_Panchroma PLA Translucent - Stealthchanger_Stealth Changer - 0.20mm Standard PLA_29m34s.gcode\",\"objects\":[[[155.0,176.2],[195.0,176.2],[195.0,216.2],[155.0,216.2]]]}"
+      },
       "default_macros": {
         "cooldown": "SET_HEATER_TEMPERATURE HEATER=extruder TARGET=0\nSET_HEATER_TEMPERATURE HEATER=heater_bed TARGET=0",
         "load_filament": {
@@ -70,6 +122,7 @@
           "label": "Unload"
         }
       },
+      "enclosure_style": 1,
       "extra_sensors": {},
       "fans": {
         "chamber": "",
@@ -144,6 +197,8 @@
             "fan_generic T4_part_fan",
             "heater_fan T5_hotend_fan",
             "fan_generic T5_part_fan",
+            "fan_generic BedInner",
+            "fan_generic BedOuter",
             "controller_fan controller_fan",
             "temperature_fan raspberry_pi_fan"
           ],
@@ -165,12 +220,12 @@
             "extruder5"
           ],
           "leds": [
-            "neopixel T0",
-            "neopixel T1",
-            "neopixel T2",
-            "neopixel T3",
-            "neopixel T4",
-            "neopixel T5",
+            "neopixel T0_leds",
+            "neopixel T1_leds",
+            "neopixel T2_leds",
+            "neopixel T3_leds",
+            "neopixel T4_leds",
+            "neopixel T5_leds",
             "output_pin caselight"
           ],
           "sensors": [
@@ -188,23 +243,51 @@
             "temperature_sensor raspberry_pi_temp",
             "temperature_sensor Octopus_Pro_MCU_temp"
           ],
-          "timestamp": "2026-11-29T03:02:14Z"
+          "timestamp": "2026-12-05T18:10:35Z"
         },
         "optional": []
       },
       "heaters": {
         "bed": "heater_bed",
+        "chamber": "none",
         "hotend": "extruder"
       },
       "hostname": "stealthchanger",
       "leds": {
+        "auto_paired_bases": [
+          "LIGHTS"
+        ],
         "auto_state": {
           "strips": [
             "output_pin caselight"
           ]
         },
+        "color_presets": [
+          "#FF4444",
+          "#FF6B35",
+          "#66BB6A",
+          "#00BCD4",
+          "#2962FF",
+          "#9C27B0",
+          "#FF4081"
+        ],
+        "last_brightness": 100,
+        "last_color": "#FFFFFF",
+        "last_white": 0.0,
+        "led_on_at_start": false,
         "light_button_pending": null,
+        "macro_devices": [
+          {
+            "name": "Lights",
+            "off_macro": "LIGHTS_OFF",
+            "on_macro": "LIGHTS_ON",
+            "presets": [],
+            "toggle_macro": "",
+            "type": "on_off"
+          }
+        ],
         "selected": [],
+        "startup_brightness": 80,
         "strip": "output_pin caselight"
       },
       "maintenance": {
@@ -212,20 +295,20 @@
           "filter": {
             "interval_h": 200,
             "notified": false,
-            "used_h": 0.0
+            "used_h": 0.027777777777777707
           },
           "nozzle": {
             "interval_h": 500,
             "notified": false,
-            "used_h": 0.0
+            "used_h": 0.027777777777777707
           },
           "rails": {
             "interval_h": 300,
             "notified": false,
-            "used_h": 0.0
+            "used_h": 0.027777777777777707
           }
         },
-        "total_h": 0.0
+        "total_h": 0.027777777777777707
       },
       "moonraker_api_key": false,
       "moonraker_host": "127.0.0.1",
@@ -238,7 +321,7 @@
         "fine_outer": 1.0,
         "jog_speed_xy": 6000,
         "jog_speed_z": 600,
-        "layout": 0,
+        "layout": 1,
         "show_actual_position": false,
         "turbo_inner": 10.0,
         "turbo_outer": 50.0
@@ -397,13 +480,26 @@
         "hotend": "extruder"
       },
       "type": "Voron 2.4",
-      "wizard_completed": true
+      "wizard_completed": true,
+      "z_offset": {
+        "step_index": 0
+      }
     },
     "show_printer_switcher": false
   },
   "telemetry_enabled": false,
   "theme": {
     "preset": 0
+  },
+  "thermal": {
+    "rates": {
+      "extruder": {
+        "heat_rate": 0.21101808547973633
+      },
+      "heater_bed": {
+        "heat_rate": 2.8047664165496826
+      }
+    }
   },
   "tour": {
     "completed": true,
