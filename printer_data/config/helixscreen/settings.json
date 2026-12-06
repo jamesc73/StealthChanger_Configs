@@ -10,7 +10,7 @@
     "drm_device": "",
     "gcode_3d_rate": {
       "board": "unknown/4c/100bm/800x480/32bpp",
-      "rate": 17141.673828125,
+      "rate": 6811.39990234375,
       "version": "1.1.2 (c778a89)"
     },
     "gcode_render_mode": 0,
@@ -88,6 +88,61 @@
         "timestamp": 1796493448,
         "total": 338,
         "window": 1
+      },
+      {
+        "heating": 19,
+        "phases": {
+          "BED_MESH": 55,
+          "CLEANING": 6,
+          "HOMING": 7,
+          "PURGING": 1,
+          "QGL": 109,
+          "SOAKING": 59
+        },
+        "temp_bucket": 2,
+        "timestamp": 1796580481,
+        "total": 299,
+        "window": 1
+      },
+      {
+        "heating": 36,
+        "phases": {
+          "BED_MESH": 73,
+          "CLEANING": 6,
+          "QGL": 113
+        },
+        "temp_bucket": 2,
+        "timestamp": 1796585861,
+        "total": 269,
+        "window": 1
+      },
+      {
+        "heating": 20,
+        "phases": {
+          "BED_MESH": 67,
+          "CLEANING": 6,
+          "PURGING": 1,
+          "QGL": 109,
+          "SOAKING": 59
+        },
+        "temp_bucket": 2,
+        "timestamp": 1796586652,
+        "total": 334,
+        "window": 1
+      },
+      {
+        "heating": 20,
+        "phases": {
+          "BED_MESH": 55,
+          "CLEANING": 6,
+          "PURGING": 1,
+          "QGL": 109,
+          "SOAKING": 59
+        },
+        "temp_bucket": 2,
+        "timestamp": 1796587245,
+        "total": 333,
+        "window": 1
       }
     ]
   },
@@ -100,7 +155,7 @@
         "toolhead_style": 3
       },
       "bed_occupancy": {
-        "last_occupied": "{\"filename\":\"sc_chip_0.6nozzle_0.2layer_Panchroma PLA Translucent - Stealthchanger_Stealth Changer - 0.20mm Standard PLA_29m34s.gcode\",\"job_id\":\"000003\",\"object_height\":3.04,\"start_time\":1796493110.035317}",
+        "last_occupied": "{\"filename\":\"sc_chip_0.6nozzle_0.2layer_Panchroma PLA Translucent - Stealthchanger_Stealth Changer - 0.20mm Standard PLA_29m34s.gcode\",\"job_id\":\"000007\",\"object_height\":3.04,\"start_time\":1796586911.9538746}",
         "outlines": "{\"filename\":\"sc_chip_0.6nozzle_0.2layer_Panchroma PLA Translucent - Stealthchanger_Stealth Changer - 0.20mm Standard PLA_29m34s.gcode\",\"objects\":[[[155.0,176.2],[195.0,176.2],[195.0,216.2],[155.0,216.2]]]}"
       },
       "default_macros": {
@@ -243,7 +298,7 @@
             "temperature_sensor raspberry_pi_temp",
             "temperature_sensor Octopus_Pro_MCU_temp"
           ],
-          "timestamp": "2026-12-06T01:03:57Z"
+          "timestamp": "2026-12-06T21:08:42Z"
         },
         "optional": []
       },
@@ -295,20 +350,20 @@
           "filter": {
             "interval_h": 200,
             "notified": false,
-            "used_h": 0.027777777777777707
+            "used_h": 0.7905555555555851
           },
           "nozzle": {
             "interval_h": 500,
             "notified": false,
-            "used_h": 0.027777777777777707
+            "used_h": 0.7905555555555851
           },
           "rails": {
             "interval_h": 300,
             "notified": false,
-            "used_h": 0.027777777777777707
+            "used_h": 0.7905555555555851
           }
         },
-        "total_h": 0.027777777777777707
+        "total_h": 0.7905555555555851
       },
       "moonraker_api_key": false,
       "moonraker_host": "127.0.0.1",
@@ -482,7 +537,7 @@
       "type": "Voron 2.4",
       "wizard_completed": true,
       "z_offset": {
-        "step_index": 0
+        "step_index": 3
       }
     },
     "show_printer_switcher": false
@@ -494,7 +549,7 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.21101808547973633
+        "heat_rate": 0.23017676174640656
       },
       "heater_bed": {
         "heat_rate": 2.8047664165496826
